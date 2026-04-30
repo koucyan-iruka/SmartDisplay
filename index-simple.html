@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>Koucyan Smart Display</title>
+    <link rel="icon" href="./icon.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- ここからCSSです。 お急ぎの方は230行あたりまで-->
+    <style>
+      @font-face {
+        font-family: 'Geom';
+        src: url('./fonts/Geom.ttf') format('truetype');
+      }
+      
+      @font-face {
+        font-family: 'Noto Sans';
+        src: url('./fonts/NotoSans-Regular.ttf') format('truetype');
+      }
+
+      @font-face {
+        font-family: 'BIZ UDPMincho';
+        src: url('./fonts/BIZUDPMincho-Regular.ttf') format('truetype');
+      }
+
+      :root {
+        --bg: #f6f7f8;
+        --text: #222;
+        --panel: rgba(255,255,255,0.55);
+        --shadow: 0 8px 22px rgba(0,0,0,0.06);
+
+        --bg-dark: #0a0a0f;
+        --text-dark: #e6e6e6;
+        --panel-dark: rgba(30,32,40,0.55);
+        --shadow-dark: 0 8px 22px rgba(0,0,0,0.4);
+
+        --radius: 26px;
+        --blue:#598fed;
+        --red:#d25050;
+
+        /* アクセントカラー */
+        --accent-1: #598fed;
+        --accent-2: #a78bfa;
+        --accent-3: #f472b6;
+        --accent-4: #34d399;
+        --accent-5: #fbbf24;
+
+        /* ダーク用アクセント */
+        --accent-dark-1: #3b6fd4;
+        --accent-dark-2: #7c5cbf;
+        --accent-dark-3: #c94e8a;
+        --accent-dark-4: #22a87a;
+        --accent-dark-5: #d4a01e;
+      }
+
+      html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        width: 100%;
+        height: 100%;
+        background: #f6f7f8;
+        background: var(--bg);
+        color: #222;
+        color: var(--text);
+        position: relative;
+
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-orient: horizontal;
+        -webkit-flex-direction: row;
+        flex-direction: row;
+      }
+
+      /* ===== アクセント背景ブロブ ===== */
+      .bg-accents {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .bg-blob {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.5;
+        filter: blur(80px);
+        -webkit-filter: blur(80px);
+        animation: blobFloat 12s ease-in-out infinite alternate;
+      }
+
+      .bg-blob-1 {
+        width: 400px; height: 400px;
+        background: var(--accent-1);
+        top: -120px; left: -80px;
+        animation-duration: 14s;
+      }
+
+      .bg-blob-2 {
+        width: 350px; height: 350px;
+        background: var(--accent-2);
+        top: 50%; right: -60px;
+        animation-duration: 10s;
+        animation-delay: -3s;
+      }
+
+      .bg-blob-3 {
+        width: 300px; height: 300px;
+        background: var(--accent-3);
+        bottom: -80px; left: 30%;
+        animation-duration: 16s;
+        animation-delay: -6s;
+      }
+
+      .bg-blob-4 {
+        width: 250px; height: 250px;
+        background: var(--accent-4);
+        top: 20%; left: 55%;
+        animation-duration: 11s;
+        animation-delay: -2s;
+      }
+
+      .bg-blob-5 {
+        width: 280px; height: 280px;
+        background: var(--accent-5);
+        bottom: 10%; right: 20%;
+        animation-duration: 13s;
+        animation-delay: -5s;
+      }
+
+      @keyframes blobFloat {
+        0%   { transform: translate(0, 0) scale(1); }
+        33%  { transform: translate(30px, -20px) scale(1.05); }
+        66%  { transform: translate(-20px, 15px) scale(0.95); }
+        100% { transform: translate(15px, 25px) scale(1.02); }
+      }
+
+      @-webkit-keyframes blobFloat {
+        0%   { -webkit-transform: translate(0, 0) scale(1); }
+        33%  { -webkit-transform: translate(30px, -20px) scale(1.05); }
+        66%  { -webkit-transform: translate(-20px, 15px) scale(0.95); }
+        100% { -webkit-transform: translate(15px, 25px) scale(1.02); }
+      }
+
+      /* ダーク時のブロブ */
+      .dark .bg-blob-1 { background: var(--accent-dark-1); opacity: 0.35; }
+      .dark .bg-blob-2 { background: var(--accent-dark-2); opacity: 0.35; }
+      .dark .bg-blob-3 { background: var(--accent-dark-3); opacity: 0.35; }
+      .dark .bg-blob-4 { background: var(--accent-dark-4); opacity: 0.35; }
+      .dark .bg-blob-5 { background: var(--accent-dark-5); opacity: 0.35; }
+
+      .col {
+        width: 50%;
+        height: 100%;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1;
+
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        flex-direction: column;
+      }
+
+      .panel {
+        border-radius: var(--radius);
+        padding: 28px;
+        margin: 18px;
+        box-shadow: var(--shadow);
+        background: var(--panel);
+        box-sizing: border-box;
+        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+
+        /* グラスモーフィズム：パネルにもブラー */
+        -webkit-backdrop-filter: blur(24px) saturate(1.6);
+        backdrop-filter: blur(24px) saturate(1.6);
+        border: 1px solid rgba(255,255,255,0.25);
+      }
+
+      .dark .panel {
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      /* 日めくり */
+      .calendar-panel {
+        -webkit-box-flex: 1;
+        -webkit-flex: 1;
+        flex: 1;
+
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-flex-direction: column;
+        flex-direction: column;
+
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+      }
+
+      .year-row {
+        width: 92%;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        justify-content: space-between;
+
+        font-size: 55px;
+        font-weight: 400;
+        font-family: 'Noto Sans', 'BIZ UDPMincho';
+      }
+
+      .month {
+        font-size: 96px;
+        font-weight: 400;
+        font-family: 'Geom','Noto Sans';
+      }
+
+      .day {
+        font-size: 300px;
+        font-family: 'Geom';
+        font-weight: 400;
+        line-height: 0.9;
+        margin: 0;
+      }
+
+      .weekday {
+        font-size: 70px;
+        margin-top: 20px;
+        font-weight: 300;
+        font-family: 'BIZ UDPMincho';
+      }
+
+      .holiday-label {
+        font-size: 45px;
+        margin-top: 30px;
+        font-weight: 600;
+        color: var(--red);
+        font-family: 'BIZ UDPMincho';
+      }
+
+      /* 時計 */
+      .clock-panel {
+        text-align: center;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -webkit-justify-content: center;
+        justify-content: center;
+      }
+
+
+      .clock-time {
+        font-family: 'Noto Sans';
+        font-size: 96px;
+        font-weight: 600;
+        line-height: 1;
+        line-height: 1;  
+        margin: 0;   
+        display: block; 
+      }
+
+      /* 天気 */
+      .weather-panel {
+        font-family: 'Noto Sans';
+        -webkit-box-flex: 1;
+        -webkit-flex: 1;
+        flex: 1;
+      }
+
+      .weather-header {
+        font-size: 32px;
+        margin-bottom: 0px;
+
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        justify-content: space-between;
+      }
+
+      .weather-main {
+        display: flex;
+        -webkit-box-pack: justify;
+        justify-content: space-between;
+
+        -webkit-box-align: center;
+        align-items: flex-start;
+      }
+
+      .weather-temp {
+        font-size: 96px;
+        font-weight: 600;
+        line-height: 1;
+        margin: 0; 
+      }
+
+      .weather-desc {
+        font-size: 48px;
+        font-weight: 800;
+        margin-top: 4px;
+      }
+
+      .weather-details {
+        font-size: 48px;
+        margin-top: 10px;
+        line-height: 1.5;
+        text-align: right;
+      }
+
+      /* ダークモード */
+      .dark {
+        background: var(--bg-dark);
+        color: var(--text-dark);
+      }
+      .dark .panel {
+        background: var(--panel-dark);
+        color: var(--text-dark);
+        box-shadow: var(--shadow-dark);
+      }
+      .dark .clock-sec { color: var(--text-dark); }
+      .dark .weather-desc { color: #ccc; }
+
+      #weather-feels { font-size: 24px; }
+
+      /* ===== レスポンシブ ===== */
+
+      /* 横画面: フォント・余白すべて vh でスケール */
+      @media (orientation: landscape) {
+        body             { width: 100vw; height: 100vh; }
+        .panel           { margin: 2vh 1.5vw; padding: 3vh 2.5vw; }
+        .year-row        { font-size: 6.5vh; }
+        .month           { font-size: 11vh; }
+        .day             { font-size: 34vh; }
+        .weekday         { font-size: 8vh; margin-top: 2vh; }
+        .holiday-label   { font-size: 4.5vh; margin-top: 2vh; }
+        .clock-time      { font-size: 11vh; }
+        .weather-header  { font-size: 4vh; }
+        .weather-temp    { font-size: 11vh; }
+        #weather-feels   { font-size: 3vh; }
+        .weather-desc    { font-size: 5.5vh; margin-top: 1vh; }
+        .weather-details { font-size: 5.5vh; margin-top: 1.5vh; }
+        #weather-icon    { width: 18vh; height: 18vh; }
+      }
+
+      /* 縦画面: 日付パネルのみ表示、フォント・余白すべて vw でスケール */
+      @media (orientation: portrait) {
+        body             { width: 100vw; height: 100vh; }
+        .col        { width: 100%; }
+        .col + .col { display: none; }
+        .panel           { margin: 3vw; padding: 4vw; }
+        .year-row        { font-size: 7vw; }
+        .month           { font-size: 12vw; text-align: center; width: 100%; margin-top: auto; }
+        .day             { font-size: 45vw; text-align: center; }
+        .weekday         { font-size: 9vw; margin-top: 3vw; text-align: center; width: 100%; }
+        .holiday-label   { font-size: 6vw; margin-top: 3vw; text-align: center; width: 100%; margin-bottom: auto; }
+      }
+
+      /* 微細なノイズテクスチャ（奥行き感） */
+      .bg-accents::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+
+    </style>
+  </head>
+
+  <body id="root">
+
+    <!-- 背景アクセントブロブ -->
+    <div class="bg-accents">
+      <div class="bg-blob bg-blob-1"></div>
+      <div class="bg-blob bg-blob-2"></div>
+      <div class="bg-blob bg-blob-3"></div>
+      <div class="bg-blob bg-blob-4"></div>
+      <div class="bg-blob bg-blob-5"></div>
+    </div>
+
+    <!-- 左：日めくり -->
+    <div class="col">
+      <div class="panel calendar-panel">
+        <div class="year-row">
+          <div id="west-year"> 1970</div>
+          <div id="jp-year">昭和45年</div>
+        </div>
+        <div class="month" id="month">1月</div>
+        <div class="day" id="day" onclick="easteregg()">1</div>
+        <div class="weekday" id="weekday">木曜日</div>
+        <div class="holiday-label" id="holiday-label">勤労感謝の日 振替休日</div>
+      </div>
+    </div>
+
+    <!-- 右：時計 + 天気 -->
+    <div class="col">
+      <div class="panel clock-panel">
+        <span class="clock-time" id="clock-hm">09:00:00</span>
+      </div>
+
+      <div class="panel weather-panel">
+        <div class="weather-header">
+          <span id="weather-city">読み込み中</span>
+        </div>
+
+        <div class="weather-main">
+          <div>
+            <div class="weather-temp" id="weather-temp">0°C</div>
+            <div id="weather-feels">体感 0°C</div>
+          </div>
+          <img id="weather-icon" src="./icons/sunny.png" width="160" height="160">
+        </div>
+
+        <div class="weather-details">
+          <div class="weather-desc" id="weather-desc">晴れ</div>
+          <div id="weather-humidity">湿度 0%</div>
+          <div id="weather-wind">風速 0 m/s</div>
+        </div>
+      </div>
+    </div>
+
+  <script src="./config.js"></script>
+  <!-- これよりJSです。-->
+  <script>
+
+
+    /* ダークモード設定（auto固定） */
+    var darkModeSetting = "auto";
+
+    /* 天気API設定は config.js で管理 */
+
+    function pad2(n){
+      n = String(n);
+      return (n.length < 2) ? ("0" + n) : n;
+    }
+
+    /* 和暦（元年表記も対応） */
+    function getWareki(d) {
+      var eras = [
+        { name: "令和", start: new Date(2019, 4, 1) },
+        { name: "平成", start: new Date(1989, 0, 8) },
+        { name: "昭和", start: new Date(1926, 11, 25) }
+      ];
+      for (var i = 0; i < eras.length; i++) {
+        var era = eras[i];
+        if (d >= era.start) {
+          var y = d.getFullYear() - era.start.getFullYear() + 1;
+          return era.name + (y === 1 ? "元" : y) + "年";
+        }
+      }
+      return "";
+    }
+
+    /* 天気のイラスト */
+    function WetherIcon(icon, main){
+      if (!icon) icon = "";
+      if (!main) main = "";
+      if (icon.indexOf("01") === 0) return "./icons/sunny.png";
+      if (icon.indexOf("02") === 0) return "./icons/cloudy_s_sunny.png";
+      if (icon.indexOf("03") === 0) return "./icons/cloudy.png";
+      if (icon.indexOf("04") === 0) return "./icons/cloudy.png";
+      if (icon.indexOf("09") === 0) return "./icons/rain.png";
+      if (icon.indexOf("10") === 0) return "./icons/rain_light.png";
+      if (icon.indexOf("11") === 0) return "./icons/thunderstorms.png";
+      if (icon.indexOf("13") === 0) return "./icons/snow.png";
+      if (icon.indexOf("50") === 0) return "./icons/fog.png";
+      if (main === "Clear") return "./icons/cloudy_s_sunny.png";
+      if (main === "Clouds") return "./icons/cloudy.png";
+      if (main === "Rain" || main === "Drizzle") return "./icons/rain.png";
+      if (main === "Thunderstorm") return "./icons/thunderstorms.png";
+      if (main === "Snow") return "./icons/snow.png";
+      if (main === "Mist" || main === "Fog" || main === "Haze") return "./icons/fog.png";
+      return "./icons/cloudy.png";
+    }
+
+    var interval = 500;
+    /* 時計 & カレンダー */
+    function updateClock() {
+      var now = new Date();
+
+      var h = pad2(now.getHours());
+      var m = pad2(now.getMinutes());
+      var s = pad2(now.getSeconds());
+
+      document.getElementById("clock-hm").textContent = h + ":" + m + ":" + s;
+
+
+      var year = now.getFullYear();
+      var month = now.getMonth() + 1;
+      var day = now.getDate();
+
+      document.getElementById("west-year").textContent = year;
+      document.getElementById("jp-year").textContent = getWareki(now);
+      document.getElementById("month").textContent = month + "月";
+      document.getElementById("day").textContent = day;
+
+      var week = ["日","月","火","水","木","金","土"];
+      var wd = now.getDay();
+      document.getElementById("weekday").textContent = week[wd] + "曜日";
+
+      /* ダークモード（設定に応じて切替） */
+      var root = document.getElementById("root");
+      if (darkModeSetting === "dark") {
+        root.classList.add("dark");
+      } else if (darkModeSetting === "light") {
+        root.classList.remove("dark");
+      } else {
+        /* auto: 18:00〜06:00 */
+        if (now.getHours() >= 18 || now.getHours() < 6) root.classList.add("dark");
+        else root.classList.remove("dark");
+      }
+
+      /* 土日色（day/weekday） */
+      var color = "";
+      if (wd === 6) color = "#598fed";
+      else if (wd === 0) color = "#d25050";
+      else color = "";
+
+      var holiday = getHoliday(now);
+      if (holiday) {
+        document.getElementById("holiday-label").textContent = holiday;
+      } else {
+        document.getElementById("holiday-label").textContent = "";
+      }
+
+      document.getElementById("day").style.color = color;
+      document.getElementById("weekday").style.color = color;
+
+      if (now.getHours() < 5) {
+        interval = 60000;
+      } else {
+        interval = 500;
+      }
+
+      if(h === "00" && m === "00" && s === "00") {
+        // 日付が変わったときに祝日情報を更新
+        loadHolidays();
+      }
+
+      if (month === 1 && day === 1 && h === "00" && m === "00" && s === "00") {
+        easteregg();
+        //window.location.href('./happynewyear.png');
+      }
+
+      setTimeout(updateClock, interval);
+    }
+
+    updateClock();
+    loadHolidays();
+
+    var holidays = {};
+    
+    function loadHolidays(){
+      var url = "https://holidays-jp.github.io/api/v1/date.json";
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState !== 4) return;
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var obj = JSON.parse(xhr.responseText);
+            holidays = (obj && typeof obj === "object") ? obj : {};
+          } catch(e){
+            holidays = {};
+          }
+        } else {
+          holidays = {};
+        }
+      };
+      xhr.send(null);
+    }
+
+    function getHoliday(date){
+      // holidays が未定義/壊れてても落とさない
+      if (!holidays || typeof holidays !== "object") return "";
+
+      var y = date.getFullYear();
+      var m = pad2(date.getMonth() + 1);
+      var d = pad2(date.getDate());
+      var key = y + "-" + m + "-" + d;
+
+      
+      return (holidays[key] != null) ? holidays[key] : "";
+    }
+  
+    /* 天気（XMLHttpRequest） */
+    /* 初期値: localStorageから読み込み */
+
+    function loadWeather() {
+      var url = "https://api.openweathermap.org/data/2.5/weather"
+        + "?lat=" + WEATHER_LAT
+        + "&lon=" + WEATHER_LON
+        + "&units=metric"
+        + "&lang=ja"
+        + "&appid=" + WEATHER_API_KEY;
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState !== 4) return;
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+          var data;
+          try { data = JSON.parse(xhr.responseText); }
+          catch (e) {
+            document.getElementById("weather-city").textContent = "エラー";
+            document.getElementById("weather-icon").src = "./icons/arrow_selected.png";
+            return;
+          }
+
+          var w0 = (data.weather && data.weather[0]) ? data.weather[0] : {};
+          var main = w0.main || "";
+          var icon = w0.icon || "";
+          var hour = (new Date()).getHours();
+
+          document.getElementById("weather-city").textContent = data.name || "—";
+          document.getElementById("weather-temp").textContent = Math.round(data.main.temp) + "°C";
+          document.getElementById("weather-desc").textContent = w0.description || "—";
+          document.getElementById("weather-feels").textContent = "体感 " + Math.round(data.main.feels_like) + "°C";
+          document.getElementById("weather-humidity").textContent = "湿度 " + data.main.humidity + "%";
+          document.getElementById("weather-wind").textContent = "風速 " + data.wind.speed + " m/s";
+
+          document.getElementById("weather-icon").src = WetherIcon(icon, main);
+
+
+
+        } else {
+          document.getElementById("weather-city").textContent = "天気：取得失敗(" + xhr.status + ")";
+          document.getElementById("weather-icon").src = "./icons/arrow_selected.png";
+        }
+      };
+      xhr.send(null);
+    }
+
+    function easteregg(){
+      var now = new Date();
+      var year = now.getFullYear();
+      var month = now.getMonth() + 1;
+      var day = now.getDate();
+      var audio = new Audio();
+
+      if (month === 12 && day === 24 || day === 25) {
+        audio.src = "./sounds/merryxmas.mp3";
+        audio.play();
+      } else if (month === 1 && day === 1) {
+        audio.src = "./sounds/happynewyear.mp3";
+        audio.play();
+      }
+    }
+
+    loadWeather();
+    setInterval(loadWeather, 600000);
+
+    /* プリセットチップを初期化 */
+  </script>
+
+  </body>
+</html>
