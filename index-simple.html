@@ -41,19 +41,6 @@
         --blue:#598fed;
         --red:#d25050;
 
-        /* アクセントカラー */
-        --accent-1: #598fed;
-        --accent-2: #a78bfa;
-        --accent-3: #f472b6;
-        --accent-4: #34d399;
-        --accent-5: #fbbf24;
-
-        /* ダーク用アクセント */
-        --accent-dark-1: #3b6fd4;
-        --accent-dark-2: #7c5cbf;
-        --accent-dark-3: #c94e8a;
-        --accent-dark-4: #22a87a;
-        --accent-dark-5: #d4a01e;
       }
 
       html, body {
@@ -79,85 +66,6 @@
         -webkit-flex-direction: row;
         flex-direction: row;
       }
-
-      /* ===== アクセント背景ブロブ ===== */
-      .bg-accents {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        z-index: 0;
-        overflow: hidden;
-        pointer-events: none;
-      }
-
-      .bg-blob {
-        position: absolute;
-        border-radius: 50%;
-        opacity: 0.5;
-        filter: blur(80px);
-        -webkit-filter: blur(80px);
-        animation: blobFloat 12s ease-in-out infinite alternate;
-      }
-
-      .bg-blob-1 {
-        width: 400px; height: 400px;
-        background: var(--accent-1);
-        top: -120px; left: -80px;
-        animation-duration: 14s;
-      }
-
-      .bg-blob-2 {
-        width: 350px; height: 350px;
-        background: var(--accent-2);
-        top: 50%; right: -60px;
-        animation-duration: 10s;
-        animation-delay: -3s;
-      }
-
-      .bg-blob-3 {
-        width: 300px; height: 300px;
-        background: var(--accent-3);
-        bottom: -80px; left: 30%;
-        animation-duration: 16s;
-        animation-delay: -6s;
-      }
-
-      .bg-blob-4 {
-        width: 250px; height: 250px;
-        background: var(--accent-4);
-        top: 20%; left: 55%;
-        animation-duration: 11s;
-        animation-delay: -2s;
-      }
-
-      .bg-blob-5 {
-        width: 280px; height: 280px;
-        background: var(--accent-5);
-        bottom: 10%; right: 20%;
-        animation-duration: 13s;
-        animation-delay: -5s;
-      }
-
-      @keyframes blobFloat {
-        0%   { transform: translate(0, 0) scale(1); }
-        33%  { transform: translate(30px, -20px) scale(1.05); }
-        66%  { transform: translate(-20px, 15px) scale(0.95); }
-        100% { transform: translate(15px, 25px) scale(1.02); }
-      }
-
-      @-webkit-keyframes blobFloat {
-        0%   { -webkit-transform: translate(0, 0) scale(1); }
-        33%  { -webkit-transform: translate(30px, -20px) scale(1.05); }
-        66%  { -webkit-transform: translate(-20px, 15px) scale(0.95); }
-        100% { -webkit-transform: translate(15px, 25px) scale(1.02); }
-      }
-
-      /* ダーク時のブロブ */
-      .dark .bg-blob-1 { background: var(--accent-dark-1); opacity: 0.35; }
-      .dark .bg-blob-2 { background: var(--accent-dark-2); opacity: 0.35; }
-      .dark .bg-blob-3 { background: var(--accent-dark-3); opacity: 0.35; }
-      .dark .bg-blob-4 { background: var(--accent-dark-4); opacity: 0.35; }
-      .dark .bg-blob-5 { background: var(--accent-dark-5); opacity: 0.35; }
 
       .col {
         width: 50%;
@@ -376,30 +284,10 @@
         .holiday-label   { font-size: 6vw; margin-top: 3vw; text-align: center; width: 100%; margin-bottom: auto; }
       }
 
-      /* 微細なノイズテクスチャ（奥行き感） */
-      .bg-accents::after {
-        content: '';
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        opacity: 0.04;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        pointer-events: none;
-      }
-
     </style>
   </head>
 
   <body id="root">
-
-    <!-- 背景アクセントブロブ -->
-    <div class="bg-accents">
-      <div class="bg-blob bg-blob-1"></div>
-      <div class="bg-blob bg-blob-2"></div>
-      <div class="bg-blob bg-blob-3"></div>
-      <div class="bg-blob bg-blob-4"></div>
-      <div class="bg-blob bg-blob-5"></div>
-    </div>
 
     <!-- 左：日めくり -->
     <div class="col">
@@ -442,15 +330,31 @@
       </div>
     </div>
 
+  <script>
+    var WEATHER_API_KEY = '';
+    var WEATHER_LAT = '';
+    var WEATHER_LON = '';
+  </script>
   <script src="./config.js"></script>
   <!-- これよりJSです。-->
   <script>
 
+    /* URLパラメータで上書き: ?key=...&lat=...&lon=... */
+    (function() {
+      var search = window.location.search.substring(1);
+      var pairs = search.split('&');
+      for (var i = 0; i < pairs.length; i++) {
+        var kv = pairs[i].split('=');
+        var k = decodeURIComponent(kv[0]);
+        var v = decodeURIComponent(kv[1] || '');
+        if (k === 'key' && v) WEATHER_API_KEY = v;
+        if (k === 'lat' && v) WEATHER_LAT = v;
+        if (k === 'lon' && v) WEATHER_LON = v;
+      }
+    })();
 
     /* ダークモード設定（auto固定） */
     var darkModeSetting = "auto";
-
-    /* 天気API設定は config.js で管理 */
 
     function pad2(n){
       n = String(n);

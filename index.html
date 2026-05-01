@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8">
-    <title>Koucyan Smart Display</title>
+    <title>K SmartDisplay</title>
     <link rel="icon" href="./icon.png">
 
     <!-- iPad2(iOS9)向け：1024x768想定 -->
@@ -557,11 +557,20 @@
         display: -webkit-box;
         display: -webkit-flex;
         display: flex;
-        -webkit-box-pack: end;
-        -webkit-justify-content: flex-end;
-        justify-content: flex-end;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        justify-content: space-between;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
         gap: 12px;
         margin-top: 8px;
+      }
+      .settings-actions-right {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        gap: 12px;
       }
 
       .btn {
@@ -615,6 +624,13 @@
       }
       .btn-gps:hover { background: rgba(89,143,237,0.2); }
       .btn-gps:disabled { opacity: 0.5; cursor: default; }
+
+      .btn-news {
+        background: rgba(230,100,50,0.12);
+        color: #e66432;
+      }
+      .btn-news:hover { background: rgba(230,100,50,0.2); }
+      .dark .btn-news { color: #ff8a60; }
 
       .settings-loc-header {
         display: -webkit-box; display: -webkit-flex; display: flex;
@@ -803,9 +819,12 @@
 
         <!-- ボタン群 -->
         <div class="settings-actions">
-          <button class="btn btn-test" onclick="testConnection()">🔍 接続テスト</button>
-          <button class="btn btn-secondary" onclick="closeSettings()">キャンセル</button>
-          <button class="btn btn-primary" onclick="saveSettings()">💾 保存</button>
+          <button class="btn btn-news" onclick="openNews()">📰 ニュース</button>
+          <div class="settings-actions-right">
+            <button class="btn btn-test" onclick="testConnection()">🔍 接続テスト</button>
+            <button class="btn btn-secondary" onclick="closeSettings()">キャンセル</button>
+            <button class="btn btn-primary" onclick="saveSettings()">💾 保存</button>
+          </div>
         </div>
       </div>
     </div>
@@ -900,6 +919,10 @@
 
     function closeSettings() {
       document.getElementById("settings-overlay").classList.remove("open");
+    }
+
+    function openNews() {
+      window.open("news.html", "_blank");
     }
 
     function onOverlayClick(e) {
