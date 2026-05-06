@@ -103,4 +103,4 @@ SmartDisplay/
 
 ## ライセンス
 
-このリポジトリにはライセンスファイルがありません。ご利用の際はリポジトリオーナーにご確認ください。
+[MIT License](./LICENSE) © 2026 koucyan-iruka
