@@ -409,8 +409,11 @@
     var PROXIES = [
       'https://corsproxy.io/?url=',
       'https://api.allorigins.win/raw?url=',
-      'https://api.codetabs.com/v1/proxy?quest='
+      'https://api.codetabs.com/v1/proxy?quest=',
+      'https://thingproxy.freeboard.io/fetch/',
+      'https://api.cors.lol/?url='
     ];
+    var NEWS_CACHE_KEY = 'himekuri-news-cache';
     var SLIDE_MS         = DEF_SLIDE_MS;
     var REFRESH_INTERVAL = DEF_REFRESH_MS;
     var refreshTimer     = null;
@@ -588,16 +591,44 @@
         }
         var items = [];
         for (var i = 0; i < nl.length; i++) items.push(nl[i]);
-        renderNews(items);
+        var data = parseItems(items);
+        renderFromData(data);
+        saveNewsCache(data);
         var now = new Date();
         document.getElementById('lastUpdated').textContent =
           ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2) + ' 更新';
         stopSpinner(btn);
       }).catch(function(e) {
-        show('error');
-        document.getElementById('errorMsg').textContent = 'ニュースを取得できませんでした: ' + e.message;
+        var cache = loadNewsCache();
+        if (cache) {
+          renderFromData(cache.data);
+          document.getElementById('lastUpdated').textContent =
+            formatDate(cache.ts) + ' 更新（キャッシュ・オフライン）';
+        } else {
+          show('error');
+          document.getElementById('errorMsg').textContent = 'ニュースを取得できませんでした: ' + e.message;
+        }
         stopSpinner(btn);
       });
+    }
+
+    // ===== ニュースキャッシュ（オフライン用） =====
+    function saveNewsCache(data) {
+      if (!localStorage) return;
+      try {
+        localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ data: data, ts: Date.now() }));
+      } catch (e) { /* ストレージ容量超過などは無視 */ }
+    }
+
+    function loadNewsCache() {
+      if (!localStorage) return null;
+      var raw = localStorage.getItem(NEWS_CACHE_KEY);
+      if (!raw) return null;
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.data && parsed.data.length > 0) return parsed;
+      } catch (e) { /* 破損データは無視 */ }
+      return null;
     }
 
     function stopSpinner(btn) {
@@ -635,8 +666,8 @@
       return data;
     }
 
-    function renderNews(items) {
-      allData  = parseItems(items);
+    function renderFromData(data) {
+      allData  = data;
       topIndex = 0;
       if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
       buildVisible();
