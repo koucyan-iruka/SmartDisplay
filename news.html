@@ -1,747 +1,769 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <title>ニュース — KSD</title>
-  <link rel="icon" href="./icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <style>
-    @font-face { font-family: 'Geom';        src: url('./fonts/Geom.ttf') format('truetype'); }
-    @font-face { font-family: 'Noto Sans';   src: url('./fonts/NotoSans-Regular.ttf') format('truetype'); }
-    @font-face { font-family: 'BIZ UDPMincho'; src: url('./fonts/BIZUDPMincho-Regular.ttf') format('truetype'); }
+    <meta charset="UTF-8">
+    <title>ニュース — KSD</title>
+    <link rel="icon" href="./icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        @font-face { font-family: 'Geom';        src: url('./fonts/Geom.ttf') format('truetype'); }
+        @font-face { font-family: 'Noto Sans';   src: url('./fonts/NotoSans-Regular.ttf') format('truetype'); }
+        @font-face { font-family: 'BIZ UDPMincho'; src: url('./fonts/BIZUDPMincho-Regular.ttf') format('truetype'); }
 
-    :root {
-      --bg: #f6f7f8; --text: #222;
-      --panel: rgba(255,255,255,0.55); --shadow: 0 8px 22px rgba(0,0,0,0.06);
-      --bg-dark: #0a0a0f; --text-dark: #e6e6e6;
-      --panel-dark: rgba(30,32,40,0.55); --shadow-dark: 0 8px 22px rgba(0,0,0,0.4);
-      --nhk-red: #b6121b;
-      --accent-2: #a78bfa; --accent-4: #34d399; --accent-5: #fbbf24;
-      --accent-dark-2: #7c5cbf; --accent-dark-4: #22a87a; --accent-dark-5: #d4a01e;
-    }
+        :root {
+            --bg: #f6f7f8; --text: #222;
+            --panel: rgba(255,255,255,0.55); --shadow: 0 8px 22px rgba(0,0,0,0.06);
+            --bg-dark: #0a0a0f; --text-dark: #e6e6e6;
+            --panel-dark: rgba(30,32,40,0.55); --shadow-dark: 0 8px 22px rgba(0,0,0,0.4);
+            --nhk-red: #b6121b;
+            --accent-2: #a78bfa; --accent-4: #34d399; --accent-5: #fbbf24;
+            --accent-dark-2: #7c5cbf; --accent-dark-4: #22a87a; --accent-dark-5: #d4a01e;
+        }
 
-    html, body { height: 100%; margin: 0; overflow: hidden; -webkit-text-size-adjust: 100%; }
+        html, body { height: 100%; margin: 0; overflow: hidden; -webkit-text-size-adjust: 100%; }
 
-    body {
-      width: 100%; height: 100%;
-      background: #f6f7f8; background: var(--bg);
-      color: #222; color: var(--text);
-      font-family: 'BIZ UDPMincho', 'Noto Sans', sans-serif;
-      display: -webkit-box; display: -webkit-flex; display: flex;
-      -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
-      position: relative;
-    }
+        body {
+            width: 100%; height: 100%;
+            background: #f6f7f8; background: var(--bg);
+            color: #222; color: var(--text);
+            font-family: 'BIZ UDPMincho', 'Noto Sans', sans-serif;
+            display: -webkit-box; display: -webkit-flex; display: flex;
+            -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+            position: relative;
+        }
 
-    /* ===== 背景ブロブ ===== */
-    .bg-accents { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none; }
-    .bg-blob {
-      position: absolute; border-radius: 50%; opacity: 0.45;
-      -webkit-filter: blur(80px); filter: blur(80px);
-      -webkit-animation: blobFloat 12s ease-in-out infinite alternate;
-      animation: blobFloat 12s ease-in-out infinite alternate;
-    }
-    .bg-blob-1 { width:450px;height:450px; background:#b6121b; background:var(--nhk-red); top:-150px;left:-100px; -webkit-animation-duration:14s; animation-duration:14s; }
-    .bg-blob-2 { width:350px;height:350px; background:#a78bfa; background:var(--accent-2); top:40%;right:-80px; -webkit-animation-duration:10s; animation-duration:10s; -webkit-animation-delay:-3s; animation-delay:-3s; }
-    .bg-blob-3 { width:300px;height:300px; background:#34d399; background:var(--accent-4); bottom:-80px;left:35%; -webkit-animation-duration:16s; animation-duration:16s; -webkit-animation-delay:-6s; animation-delay:-6s; }
-    .bg-blob-4 { width:260px;height:260px; background:#fbbf24; background:var(--accent-5); top:20%;left:50%; -webkit-animation-duration:11s; animation-duration:11s; -webkit-animation-delay:-2s; animation-delay:-2s; }
+        /* ===== 背景ブロブ ===== */
+        .bg-accents { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; pointer-events: none; }
+        .bg-blob {
+            position: absolute; border-radius: 50%; opacity: 0.45;
+            -webkit-filter: blur(80px); filter: blur(80px);
+            -webkit-animation: blobFloat 12s ease-in-out infinite alternate;
+            animation: blobFloat 12s ease-in-out infinite alternate;
+        }
+        .bg-blob-1 { width:450px;height:450px; background:#b6121b; background:var(--nhk-red); top:-150px;left:-100px; -webkit-animation-duration:14s; animation-duration:14s; }
+        .bg-blob-2 { width:350px;height:350px; background:#a78bfa; background:var(--accent-2); top:40%;right:-80px; -webkit-animation-duration:10s; animation-duration:10s; -webkit-animation-delay:-3s; animation-delay:-3s; }
+        .bg-blob-3 { width:300px;height:300px; background:#34d399; background:var(--accent-4); bottom:-80px;left:35%; -webkit-animation-duration:16s; animation-duration:16s; -webkit-animation-delay:-6s; animation-delay:-6s; }
+        .bg-blob-4 { width:260px;height:260px; background:#fbbf24; background:var(--accent-5); top:20%;left:50%; -webkit-animation-duration:11s; animation-duration:11s; -webkit-animation-delay:-2s; animation-delay:-2s; }
 
-    @-webkit-keyframes blobFloat {
-      0%  {-webkit-transform:translate(0,0) scale(1);}
-      33% {-webkit-transform:translate(30px,-20px) scale(1.05);}
-      66% {-webkit-transform:translate(-20px,15px) scale(0.95);}
-      100%{-webkit-transform:translate(15px,25px) scale(1.02);}
-    }
-    @keyframes blobFloat {
-      0%  {transform:translate(0,0) scale(1);}
-      33% {transform:translate(30px,-20px) scale(1.05);}
-      66% {transform:translate(-20px,15px) scale(0.95);}
-      100%{transform:translate(15px,25px) scale(1.02);}
-    }
-    .dark .bg-blob-1{background:#7a0c12;opacity:0.3;}
-    .dark .bg-blob-2{background:#7c5cbf;background:var(--accent-dark-2);opacity:0.3;}
-    .dark .bg-blob-3{background:#22a87a;background:var(--accent-dark-4);opacity:0.3;}
-    .dark .bg-blob-4{background:#d4a01e;background:var(--accent-dark-5);opacity:0.3;}
+        @-webkit-keyframes blobFloat {
+            0%  {-webkit-transform:translate(0,0) scale(1);}
+            33% {-webkit-transform:translate(30px,-20px) scale(1.05);}
+            66% {-webkit-transform:translate(-20px,15px) scale(0.95);}
+            100%{-webkit-transform:translate(15px,25px) scale(1.02);}
+        }
+        @keyframes blobFloat {
+            0%  {transform:translate(0,0) scale(1);}
+            33% {transform:translate(30px,-20px) scale(1.05);}
+            66% {transform:translate(-20px,15px) scale(0.95);}
+            100%{transform:translate(15px,25px) scale(1.02);}
+        }
+        .dark .bg-blob-1{background:#7a0c12;opacity:0.3;}
+        .dark .bg-blob-2{background:#7c5cbf;background:var(--accent-dark-2);opacity:0.3;}
+        .dark .bg-blob-3{background:#22a87a;background:var(--accent-dark-4);opacity:0.3;}
+        .dark .bg-blob-4{background:#d4a01e;background:var(--accent-dark-5);opacity:0.3;}
 
-    .bg-accents::after {
-      content:''; position:absolute; top:0;left:0; width:100%;height:100%;
-      opacity:0.04;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      pointer-events:none;
-    }
+        .bg-accents::after {
+            content:''; position:absolute; top:0;left:0; width:100%;height:100%;
+            opacity:0.04;
+            background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events:none;
+        }
 
-    /* ===== ヘッダー ===== */
-    .header {
-      position:relative; z-index:10;
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-      -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
-      padding:18px 28px 0;
-    }
-    .header-left {
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    }
-    .header-left > * + * { margin-left:14px; }
-    .header-right {
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    }
-    .header-right > * + * { margin-left:12px; }
+        /* ===== ヘッダー ===== */
+        .header {
+            position:relative; z-index:10;
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+            -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
+            padding:18px 28px 0;
+        }
+        .header-left {
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+        }
+        .header-left > * + * { margin-left:14px; }
+        .header-right {
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+        }
+        .header-right > * + * { margin-left:12px; }
 
-    .header-title { font-family:'BIZ UDPMincho'; font-size:28px; font-weight:400; color:#222; color:var(--text); }
-    .dark .header-title { color:#e6e6e6; color:var(--text-dark); }
+        .header-title { font-family:'BIZ UDPMincho'; font-size:28px; font-weight:400; color:#222; color:var(--text); }
+        .dark .header-title { color:#e6e6e6; color:var(--text-dark); }
 
-    .last-updated { font-family:'Noto Sans'; font-size:14px; opacity:0.5; }
+        .last-updated { font-family:'Noto Sans'; font-size:14px; opacity:0.5; }
 
-    /* ===== アイコンボタン ===== */
-    .icon-btn {
-      width:44px;height:44px; border:none; border-radius:50%;
-      background:rgba(255,255,255,0.35);
-      -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
-      color:#555; font-size:20px; cursor:pointer;
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-      -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-      -webkit-transition:background 0.2s,-webkit-transform 0.2s;
-      transition:background 0.2s,transform 0.2s;
-      opacity:0.5; box-shadow:0 2px 10px rgba(0,0,0,0.08); text-decoration:none;
-    }
-    .icon-btn:hover { opacity:1; background:rgba(255,255,255,0.6); }
-    .dark .icon-btn { background:rgba(40,42,50,0.5); color:#aaa; }
-    .dark .icon-btn:hover { background:rgba(60,62,70,0.7); color:#ddd; }
+        /* ===== アイコンボタン ===== */
+        .icon-btn {
+            width:44px;height:44px; border:none; border-radius:50%;
+            background:rgba(255,255,255,0.35);
+            -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+            color:#555; font-size:20px; cursor:pointer;
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+            -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+            -webkit-transition:background 0.2s,-webkit-transform 0.2s;
+            transition:background 0.2s,transform 0.2s;
+            opacity:0.5; box-shadow:0 2px 10px rgba(0,0,0,0.08); text-decoration:none;
+        }
+        .icon-btn:hover { opacity:1; background:rgba(255,255,255,0.6); }
+        .dark .icon-btn { background:rgba(40,42,50,0.5); color:#aaa; }
+        .dark .icon-btn:hover { background:rgba(60,62,70,0.7); color:#ddd; }
 
-    @-webkit-keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.15;} }
-    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.15;} }
-    @-webkit-keyframes spin { to{-webkit-transform:rotate(360deg);} }
-    @keyframes spin { to{transform:rotate(360deg);} }
+        @-webkit-keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.15;} }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.15;} }
+        @-webkit-keyframes spin { to{-webkit-transform:rotate(360deg);} }
+        @keyframes spin { to{transform:rotate(360deg);} }
 
-    .refresh-btn.spinning {
-      -webkit-animation:blink 0.7s ease-in-out infinite;
-      animation:blink 0.7s ease-in-out infinite;
-    }
+        .refresh-btn.spinning {
+            -webkit-animation:blink 0.7s ease-in-out infinite;
+            animation:blink 0.7s ease-in-out infinite;
+        }
 
-    /* ===== ニュースリスト ===== */
-    .news-container {
-      position:relative; z-index:5;
-      -webkit-box-flex:1;-webkit-flex:1;flex:1;
-      overflow:hidden; padding:16px 24px 0;
-    }
+        /* ===== ニュースリスト ===== */
+        .news-container {
+            position:relative; z-index:5;
+            -webkit-box-flex:1;-webkit-flex:1;flex:1;
+            overflow:hidden; padding:16px 24px 0;
+        }
 
-    /* ===== ニュースカード ===== */
-    .news-card {
-      background:rgba(255,255,255,0.55); background:var(--panel);
-      -webkit-backdrop-filter:blur(24px) saturate(1.6);
-      backdrop-filter:blur(24px) saturate(1.6);
-      border:1px solid rgba(255,255,255,0.28);
-      border-radius:18px; padding:18px 22px; margin-bottom:12px;
-      box-shadow:0 8px 22px rgba(0,0,0,0.06); box-shadow:var(--shadow);
-      cursor:pointer;
-      -webkit-transition:-webkit-transform 0.18s ease,box-shadow 0.18s ease,background 0.3s;
-      transition:transform 0.18s ease,box-shadow 0.18s ease,background 0.3s;
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-orient:horizontal;-webkit-flex-direction:row;flex-direction:row;
-      -webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;
-      text-decoration:none; color:inherit;
-    }
-    .news-card:hover { -webkit-transform:translateY(-2px);transform:translateY(-2px); box-shadow:0 14px 32px rgba(0,0,0,0.1); }
-    .news-card:active { -webkit-transform:scale(0.99);transform:scale(0.99); }
-    .dark .news-card { background:rgba(30,32,40,0.55);background:var(--panel-dark); border-color:rgba(255,255,255,0.08); box-shadow:0 8px 22px rgba(0,0,0,0.4);box-shadow:var(--shadow-dark); }
+        /* ===== ニュースカード ===== */
+        .news-card {
+            background:rgba(255,255,255,0.55); background:var(--panel);
+            -webkit-backdrop-filter:blur(24px) saturate(1.6);
+            backdrop-filter:blur(24px) saturate(1.6);
+            border:1px solid rgba(255,255,255,0.28);
+            border-radius:18px; padding:18px 22px; margin-bottom:12px;
+            box-shadow:0 8px 22px rgba(0,0,0,0.06); box-shadow:var(--shadow);
+            cursor:pointer;
+            -webkit-transition:-webkit-transform 0.18s ease,box-shadow 0.18s ease,background 0.3s;
+            transition:transform 0.18s ease,box-shadow 0.18s ease,background 0.3s;
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-orient:horizontal;-webkit-flex-direction:row;flex-direction:row;
+            -webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;
+            text-decoration:none; color:inherit;
+        }
+        .news-card:hover { -webkit-transform:translateY(-2px);transform:translateY(-2px); box-shadow:0 14px 32px rgba(0,0,0,0.1); }
+        .news-card:active { -webkit-transform:scale(0.99);transform:scale(0.99); }
+        .dark .news-card { background:rgba(30,32,40,0.55);background:var(--panel-dark); border-color:rgba(255,255,255,0.08); box-shadow:0 8px 22px rgba(0,0,0,0.4);box-shadow:var(--shadow-dark); }
 
-    .card-index { font-family:'Geom'; font-size:18px; color:#b6121b;color:var(--nhk-red); min-width:28px; padding-top:2px; opacity:0.7; margin-right:16px; }
-    .card-body { -webkit-box-flex:1;-webkit-flex:1;flex:1; }
-    .card-title { font-family:'BIZ UDPMincho'; font-size:18px; font-weight:400; line-height:1.45; margin:0 0 6px; color:#222;color:var(--text); }
-    .dark .card-title { color:#e6e6e6;color:var(--text-dark); }
-    .card-desc { font-family:'Noto Sans'; font-size:14px; line-height:1.6; color:rgba(0,0,0,0.55); margin:0 0 8px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .dark .card-desc { color:rgba(255,255,255,0.4); }
-    .card-meta { font-family:'Noto Sans'; font-size:12px; color:rgba(0,0,0,0.38); display:-webkit-box;display:-webkit-flex;display:flex; -webkit-box-align:center;-webkit-align-items:center;align-items:center; }
-    .card-meta > * + * { margin-left:8px; }
-    .dark .card-meta { color:rgba(255,255,255,0.3); }
-    .card-dot { width:4px;height:4px; border-radius:50%; background:#b6121b;background:var(--nhk-red); opacity:0.6; }
+        .card-index { font-family:'Geom'; font-size:18px; color:#b6121b;color:var(--nhk-red); min-width:28px; padding-top:2px; opacity:0.7; margin-right:16px; }
+        .card-body { -webkit-box-flex:1;-webkit-flex:1;flex:1; }
+        .card-title { font-family:'BIZ UDPMincho'; font-size:18px; font-weight:400; line-height:1.45; margin:0 0 6px; color:#222;color:var(--text); }
+        .dark .card-title { color:#e6e6e6;color:var(--text-dark); }
+        .card-desc { font-family:'Noto Sans'; font-size:14px; line-height:1.6; color:rgba(0,0,0,0.55); margin:0 0 8px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .dark .card-desc { color:rgba(255,255,255,0.4); }
+        .card-meta { font-family:'Noto Sans'; font-size:12px; color:rgba(0,0,0,0.38); display:-webkit-box;display:-webkit-flex;display:flex; -webkit-box-align:center;-webkit-align-items:center;align-items:center; }
+        .card-meta > * + * { margin-left:8px; }
+        .dark .card-meta { color:rgba(255,255,255,0.3); }
+        .card-dot { width:4px;height:4px; border-radius:50%; background:#b6121b;background:var(--nhk-red); opacity:0.6; }
 
-    /* 1番目カード（2倍サイズ） */
-    .news-card--top { padding:36px 44px; margin-bottom:16px; border-radius:26px; border-left:5px solid #b6121b;border-left:5px solid var(--nhk-red); }
-    .news-card--top .card-index { font-size:36px; min-width:52px; }
-    .news-card--top .card-title { font-size:36px; margin-bottom:12px; }
-    .news-card--top .card-desc { font-size:28px; -webkit-line-clamp:3; margin-bottom:16px; }
-    .news-card--top .card-meta { font-size:24px; }
-    .news-card--top .card-dot  { width:8px;height:8px; }
+        /* 1番目カード（2倍サイズ） */
+        .news-card--top { padding:36px 44px; margin-bottom:16px; border-radius:26px; }
+        .news-card--top .card-index { font-size:36px; min-width:52px; }
+        .news-card--top .card-title { font-size:36px; margin-bottom:12px; }
+        .news-card--top .card-desc { font-size:28px; -webkit-line-clamp:3; margin-bottom:16px; }
+        .news-card--top .card-meta { font-size:24px; }
+        .news-card--top .card-dot  { width:8px;height:8px; }
 
-    @-webkit-keyframes cardBlink { 0%{opacity:1;} 40%{opacity:0;} 60%{opacity:0;} 100%{opacity:1;} }
-    @keyframes cardBlink { 0%{opacity:1;} 40%{opacity:0;} 60%{opacity:0;} 100%{opacity:1;} }
+        @-webkit-keyframes cardBlink { 0%{opacity:1;} 40%{opacity:0;} 60%{opacity:0;} 100%{opacity:1;} }
+        @keyframes cardBlink { 0%{opacity:1;} 40%{opacity:0;} 60%{opacity:0;} 100%{opacity:1;} }
 
-    /* ===== ローディング / エラー ===== */
-    .state-panel {
-      position:relative; z-index:5;
-      -webkit-box-flex:1;-webkit-flex:1;flex:1;
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-      -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    }
-    .state-panel > * + * { margin-top:18px; }
-    .spinner { width:48px;height:48px; border:4px solid rgba(182,18,27,0.15); border-top-color:#b6121b;border-top-color:var(--nhk-red); border-radius:50%; -webkit-animation:spin 0.9s linear infinite;animation:spin 0.9s linear infinite; }
-    .state-msg { font-family:'BIZ UDPMincho'; font-size:18px; opacity:0.5; }
-    .error-icon { font-size:40px; }
-    .retry-btn { font-family:'Noto Sans'; font-size:15px; padding:10px 28px; border:none; border-radius:20px; background:#b6121b;background:var(--nhk-red); color:#fff; cursor:pointer; opacity:0.85; -webkit-transition:opacity 0.2s;transition:opacity 0.2s; }
-    .retry-btn:hover { opacity:1; }
+        /* ===== ローディング / エラー ===== */
+        .state-panel {
+            position:relative; z-index:5;
+            -webkit-box-flex:1;-webkit-flex:1;flex:1;
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+            -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+        }
+        .state-panel > * + * { margin-top:18px; }
+        .spinner { width:48px;height:48px; border:4px solid rgba(182,18,27,0.15); border-top-color:#b6121b;border-top-color:var(--nhk-red); border-radius:50%; -webkit-animation:spin 0.9s linear infinite;animation:spin 0.9s linear infinite; }
+        .state-msg { font-family:'BIZ UDPMincho'; font-size:18px; opacity:0.5; }
+        .error-icon { font-size:40px; line-height:0; color:#b6121b; color:var(--nhk-red); }
+        .retry-btn { font-family:'Noto Sans'; font-size:15px; padding:10px 28px; border:none; border-radius:20px; background:#b6121b;background:var(--nhk-red); color:#fff; cursor:pointer; opacity:0.85; -webkit-transition:opacity 0.2s;transition:opacity 0.2s; }
+        .retry-btn:hover { opacity:1; }
 
-    /* ===== ダークモード ===== */
-    .dark { background:#0a0a0f;background:var(--bg-dark); color:#e6e6e6;color:var(--text-dark); }
+        /* ===== ダークモード ===== */
+        .dark { background:#0a0a0f;background:var(--bg-dark); color:#e6e6e6;color:var(--text-dark); }
 
-    /* ===== 設定オーバーレイ ===== */
-    .settings-overlay {
-      display:none; position:fixed; top:0;left:0; width:100%;height:100%;
-      z-index:200; background:rgba(0,0,0,0.45);
-      -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-      -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    }
-    .settings-overlay.open {
-      display:-webkit-box;display:-webkit-flex;display:flex;
-    }
+        /* ===== 設定オーバーレイ ===== */
+        .settings-overlay {
+            display:none; position:fixed; top:0;left:0; width:100%;height:100%;
+            z-index:200; background:rgba(0,0,0,0.45);
+            -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+            -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+        }
+        .settings-overlay.open {
+            display:-webkit-box;display:-webkit-flex;display:flex;
+        }
 
-    .settings-modal {
-      width:560px; max-width:92vw; max-height:82vh; overflow-y:auto;
-      background:rgba(255,255,255,0.9);
-      -webkit-backdrop-filter:blur(30px) saturate(1.4); backdrop-filter:blur(30px) saturate(1.4);
-      border-radius:24px; border:1px solid rgba(255,255,255,0.35);
-      box-shadow:0 16px 50px rgba(0,0,0,0.2);
-      padding:32px 36px 28px;
-      font-family:'Noto Sans', sans-serif; color:#222;
-      -webkit-animation:modalIn 0.25s ease; animation:modalIn 0.25s ease;
-    }
-    .dark .settings-modal { background:rgba(22,24,32,0.94); border-color:rgba(255,255,255,0.08); color:#e0e0e0; }
+        .settings-modal {
+            width:560px; max-width:92vw; max-height:82vh; overflow-y:auto;
+            background:rgba(255,255,255,0.9);
+            -webkit-backdrop-filter:blur(30px) saturate(1.4); backdrop-filter:blur(30px) saturate(1.4);
+            border-radius:24px; border:1px solid rgba(255,255,255,0.35);
+            box-shadow:0 16px 50px rgba(0,0,0,0.2);
+            padding:32px 36px 28px;
+            font-family:'Noto Sans', sans-serif; color:#222;
+            -webkit-animation:modalIn 0.25s ease; animation:modalIn 0.25s ease;
+        }
+        .dark .settings-modal { background:rgba(22,24,32,0.94); border-color:rgba(255,255,255,0.08); color:#e0e0e0; }
 
-    @-webkit-keyframes modalIn {
-      from{opacity:0;-webkit-transform:translateY(20px) scale(0.97);}
-      to  {opacity:1;-webkit-transform:translateY(0) scale(1);}
-    }
-    @keyframes modalIn {
-      from{opacity:0;transform:translateY(20px) scale(0.97);}
-      to  {opacity:1;transform:translateY(0) scale(1);}
-    }
+        @-webkit-keyframes modalIn {
+            from{opacity:0;-webkit-transform:translateY(20px) scale(0.97);}
+            to  {opacity:1;-webkit-transform:translateY(0) scale(1);}
+        }
+        @keyframes modalIn {
+            from{opacity:0;transform:translateY(20px) scale(0.97);}
+            to  {opacity:1;transform:translateY(0) scale(1);}
+        }
 
-    .modal-header {
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-      -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
-      margin-bottom:26px;
-    }
-    .modal-title { font-family:'BIZ UDPMincho'; font-size:22px; font-weight:400; }
-    .modal-close {
-      width:36px;height:36px; border:none; border-radius:50%;
-      background:rgba(0,0,0,0.07); color:#555; font-size:16px; cursor:pointer;
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-      -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-      -webkit-transition:background 0.2s;transition:background 0.2s;
-    }
-    .modal-close:hover { background:rgba(0,0,0,0.14); }
-    .dark .modal-close { background:rgba(255,255,255,0.08); color:#bbb; }
-    .dark .modal-close:hover { background:rgba(255,255,255,0.16); }
+        .modal-header {
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+            -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
+            margin-bottom:26px;
+        }
+        .modal-title { font-family:'BIZ UDPMincho'; font-size:22px; font-weight:400; }
+        .modal-close {
+            width:36px;height:36px; border:none; border-radius:50%;
+            background:rgba(0,0,0,0.07); color:#555; font-size:18px; cursor:pointer;
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+            -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+            -webkit-transition:background 0.2s;transition:background 0.2s;
+        }
+        .modal-close:hover { background:rgba(0,0,0,0.14); }
+        .dark .modal-close { background:rgba(255,255,255,0.08); color:#bbb; }
+        .dark .modal-close:hover { background:rgba(255,255,255,0.16); }
 
-    .setting-row { margin-bottom:20px; }
-    .setting-label { display:block; font-size:12px; font-weight:700; letter-spacing:0.06em; opacity:0.5; margin-bottom:8px; text-transform:uppercase; }
+        .setting-row { margin-bottom:20px; }
+        .setting-label { display:block; font-size:12px; font-weight:700; letter-spacing:0.06em; opacity:0.5; margin-bottom:8px; text-transform:uppercase; }
 
-    .setting-input {
-      width:100%; box-sizing:border-box; padding:10px 14px;
-      border-radius:10px; border:1px solid rgba(0,0,0,0.13);
-      background:rgba(255,255,255,0.75); font-family:'Noto Sans',monospace; font-size:13px; color:#222;
-      -webkit-appearance:none; appearance:none; outline:none;
-      -webkit-transition:border-color 0.2s;transition:border-color 0.2s;
-    }
-    .setting-input:focus { border-color:#b6121b; }
-    .dark .setting-input { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.13); color:#e0e0e0; }
-    .dark .setting-input:focus { border-color:#e04040; }
+        .setting-input {
+            width:100%; box-sizing:border-box; padding:10px 14px;
+            border-radius:10px; border:1px solid rgba(0,0,0,0.13);
+            background:rgba(255,255,255,0.75); font-family:'Noto Sans',monospace; font-size:13px; color:#222;
+            -webkit-appearance:none; appearance:none; outline:none;
+            -webkit-transition:border-color 0.2s;transition:border-color 0.2s;
+        }
+        .setting-input:focus { border-color:#b6121b; }
+        .dark .setting-input { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.13); color:#e0e0e0; }
+        .dark .setting-input:focus { border-color:#e04040; }
 
-    .setting-select {
-      width:100%; box-sizing:border-box; padding:10px 14px;
-      border-radius:10px; border:1px solid rgba(0,0,0,0.13);
-      background:rgba(255,255,255,0.75); font-family:'Noto Sans',sans-serif; font-size:15px; color:#222;
-      -webkit-appearance:none; appearance:none; outline:none; cursor:pointer;
-    }
-    .dark .setting-select { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.13); color:#e0e0e0; }
+        .setting-select {
+            width:100%; box-sizing:border-box; padding:10px 14px;
+            border-radius:10px; border:1px solid rgba(0,0,0,0.13);
+            background:rgba(255,255,255,0.75); font-family:'Noto Sans',sans-serif; font-size:15px; color:#222;
+            -webkit-appearance:none; appearance:none; outline:none; cursor:pointer;
+        }
+        .dark .setting-select { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.13); color:#e0e0e0; }
 
-    .theme-buttons {
-      display:-webkit-box;display:-webkit-flex;display:flex;
-      border-radius:10px; overflow:hidden; border:1px solid rgba(0,0,0,0.13);
-    }
-    .dark .theme-buttons { border-color:rgba(255,255,255,0.13); }
-    .theme-btn {
-      -webkit-box-flex:1;-webkit-flex:1;flex:1;
-      padding:10px 0; border:none; border-right:1px solid rgba(0,0,0,0.08);
-      background:rgba(255,255,255,0.5); font-family:'Noto Sans',sans-serif; font-size:15px; color:#555;
-      cursor:pointer; -webkit-transition:background 0.2s,color 0.2s;transition:background 0.2s,color 0.2s;
-    }
-    .theme-btn:last-child { border-right:none; }
-    .dark .theme-btn { background:rgba(255,255,255,0.06); color:#aaa; border-right-color:rgba(255,255,255,0.08); }
-    .theme-btn.active { background:#b6121b; color:#fff; }
-    .dark .theme-btn.active { background:#b6121b; color:#fff; }
+        .theme-buttons {
+            display:-webkit-box;display:-webkit-flex;display:flex;
+            border-radius:10px; overflow:hidden; border:1px solid rgba(0,0,0,0.13);
+        }
+        .dark .theme-buttons { border-color:rgba(255,255,255,0.13); }
+        .theme-btn {
+            -webkit-box-flex:1;-webkit-flex:1;flex:1;
+            padding:10px 0; border:none; border-right:1px solid rgba(0,0,0,0.08);
+            background:rgba(255,255,255,0.5); font-family:'Noto Sans',sans-serif; font-size:15px; color:#555;
+            cursor:pointer; -webkit-transition:background 0.2s,color 0.2s;transition:background 0.2s,color 0.2s;
+        }
+        .theme-btn:last-child { border-right:none; }
+        .dark .theme-btn { background:rgba(255,255,255,0.06); color:#aaa; border-right-color:rgba(255,255,255,0.08); }
+        .theme-btn.active { background:#b6121b; color:#fff; }
+        .dark .theme-btn.active { background:#b6121b; color:#fff; }
 
-    .modal-divider { height:1px; background:rgba(0,0,0,0.08); margin:22px 0; }
-    .dark .modal-divider { background:rgba(255,255,255,0.08); }
+        .modal-divider { height:1px; background:rgba(0,0,0,0.08); margin:22px 0; }
+        .dark .modal-divider { background:rgba(255,255,255,0.08); }
 
-    .modal-actions { display:-webkit-box;display:-webkit-flex;display:flex; -webkit-flex-direction:column;flex-direction:column; }
-    .modal-actions > * + * { margin-top:10px; }
+        .modal-actions { display:-webkit-box;display:-webkit-flex;display:flex; -webkit-flex-direction:column;flex-direction:column; }
+        .modal-actions > * + * { margin-top:10px; }
 
-    .save-btn {
-      width:100%; padding:13px 0; border:none; border-radius:12px;
-      background:#b6121b; color:#fff; font-family:'Noto Sans',sans-serif; font-size:16px; font-weight:600;
-      cursor:pointer; -webkit-transition:opacity 0.2s;transition:opacity 0.2s;
-    }
-    .save-btn:hover { opacity:0.88; }
+        .save-btn {
+            width:100%; padding:13px 0; border:none; border-radius:12px;
+            background:#b6121b; color:#fff; font-family:'Noto Sans',sans-serif; font-size:16px; font-weight:600;
+            cursor:pointer; -webkit-transition:opacity 0.2s;transition:opacity 0.2s;
+        }
+        .save-btn:hover { opacity:0.88; }
 
-    .home-btn {
-      display:block; width:100%; box-sizing:border-box; padding:13px 0;
-      border:2px solid rgba(0,0,0,0.13); border-radius:12px;
-      background:transparent; color:#444; font-family:'Noto Sans',sans-serif; font-size:16px;
-      text-align:center; text-decoration:none; cursor:pointer;
-      -webkit-transition:border-color 0.2s,color 0.2s;transition:border-color 0.2s,color 0.2s;
-    }
-    .home-btn:hover { border-color:#b6121b; color:#b6121b; }
-    .dark .home-btn { border-color:rgba(255,255,255,0.15); color:#bbb; }
-    .dark .home-btn:hover { border-color:#e04040; color:#e04040; }
-  </style>
+        .home-btn {
+            display:block; width:100%; box-sizing:border-box; padding:13px 0;
+            border:2px solid rgba(0,0,0,0.13); border-radius:12px;
+            background:transparent; color:#444; font-family:'Noto Sans',sans-serif; font-size:16px;
+            text-align:center; text-decoration:none; cursor:pointer;
+            -webkit-transition:border-color 0.2s,color 0.2s;transition:border-color 0.2s,color 0.2s;
+        }
+        .home-btn:hover { border-color:#b6121b; color:#b6121b; }
+        .dark .home-btn { border-color:rgba(255,255,255,0.15); color:#bbb; }
+        .dark .home-btn:hover { border-color:#e04040; color:#e04040; }
+
+        /* ===== Lucide アイコン ===== */
+        .lucide { width:1em; height:1em; vertical-align:-0.125em; -webkit-flex-shrink:0; flex-shrink:0; }
+        .theme-btn .lucide,
+        .home-btn .lucide { margin-right:6px; }
+    </style>
 </head>
 <body>
 
-  <!-- 背景 -->
-  <div class="bg-accents">
-    <div class="bg-blob bg-blob-1"></div>
-    <div class="bg-blob bg-blob-2"></div>
-    <div class="bg-blob bg-blob-3"></div>
-    <div class="bg-blob bg-blob-4"></div>
-  </div>
-
-  <!-- ヘッダー -->
-  <div class="header">
-    <div class="header-left">
-      <span class="header-title">ニュース</span>
+    <!-- 背景 -->
+    <div class="bg-accents">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+        <div class="bg-blob bg-blob-3"></div>
+        <div class="bg-blob bg-blob-4"></div>
     </div>
-    <div class="header-right">
-      <span class="last-updated" id="lastUpdated"></span>
-      <button class="icon-btn refresh-btn" id="refreshBtn" title="更新" onclick="fetchNews()">↻</button>
-      <button class="icon-btn" title="設定" onclick="openSettings()">⚙</button>
-    </div>
-  </div>
 
-  <!-- ローディング -->
-  <div class="state-panel" id="loadingPanel">
-    <div class="spinner"></div>
-    <div class="state-msg">ニュースを取得中…</div>
-  </div>
-
-  <!-- エラー -->
-  <div class="state-panel" id="errorPanel" style="display:none">
-    <div class="error-icon">⚠️</div>
-    <div class="state-msg" id="errorMsg">取得に失敗しました</div>
-    <button class="retry-btn" onclick="fetchNews()">再試行</button>
-  </div>
-
-  <!-- ニュースリスト -->
-  <div class="news-container" id="newsContainer" style="display:none"></div>
-
-  <!-- 設定オーバーレイ -->
-  <div class="settings-overlay" id="settingsOverlay" onclick="overlayClick(event)">
-    <div class="settings-modal">
-      <div class="modal-header">
-        <span class="modal-title">設定</span>
-        <button class="modal-close" onclick="closeSettings()">✕</button>
-      </div>
-
-      <div class="setting-row">
-        <label class="setting-label" for="inputRssUrl">RSS URL</label>
-        <input class="setting-input" id="inputRssUrl" type="url" placeholder="https://...">
-      </div>
-
-      <div class="setting-row">
-        <label class="setting-label" for="inputSlideMs">カード切替間隔</label>
-        <select class="setting-select" id="inputSlideMs">
-          <option value="1000">5 秒</option>
-          <option value="2000">10 秒</option>
-          <option value="3000">15 秒</option>
-          <option value="4000" selected>30 秒</option>
-          <option value="5000">60 秒</option>
-          <option value="10000">90 秒</option>
-          <option value="30000">120 秒</option>
-        </select>
-      </div>
-
-      <div class="setting-row">
-        <label class="setting-label" for="inputRefreshMs">RSS 更新間隔</label>
-        <select class="setting-select" id="inputRefreshMs">
-          <option value="60000">5 分</option>
-          <option value="180000" selected>15 分</option>
-          <option value="300000">20 分</option>
-          <option value="600000">30 分</option>
-          <option value="1800000">60 分</option>
-        </select>
-      </div>
-
-      <div class="setting-row">
-        <label class="setting-label">表示モード</label>
-        <div class="theme-buttons">
-          <button class="theme-btn" id="themeLight" onclick="setThemePreview('light')">☀️ ライト</button>
-          <button class="theme-btn" id="themeDark"  onclick="setThemePreview('dark')">🌙 ダーク</button>
-          <button class="theme-btn" id="themeAuto"  onclick="setThemePreview('auto')">⚙ 自動</button>
+    <!-- ヘッダー -->
+    <div class="header">
+        <div class="header-left">
+            <span class="header-title">ニュース</span>
         </div>
-      </div>
-
-      <div class="modal-divider"></div>
-
-      <div class="modal-actions">
-        <button class="save-btn" onclick="saveSettings()">保存して適用</button>
-        <a class="home-btn" href="./index.html">⌂ ホーム画面へ</a>
-      </div>
+        <div class="header-right">
+            <span class="last-updated" id="lastUpdated"></span>
+            <button class="icon-btn refresh-btn" id="refreshBtn" title="更新" onclick="fetchNews()"><i data-lucide="refresh-cw"></i></button>
+            <button class="icon-btn" title="設定" onclick="openSettings()"><i data-lucide="settings"></i></button>
+        </div>
     </div>
-  </div>
 
-  <script>
-    // ===== デフォルト値 =====
-    var DEF_RSS_URL    = 'https://news.web.nhk/n-data/conf/na/rss/cat0.xml';
-    var DEF_SLIDE_MS   = 30000;
-    var DEF_REFRESH_MS = 15 * 60 * 1000;
-    var DEF_THEME      = 'auto';
+    <!-- ローディング -->
+    <div class="state-panel" id="loadingPanel">
+        <div class="spinner"></div>
+        <div class="state-msg">取得中…</div>
+    </div>
 
-    var RSS_URL          = DEF_RSS_URL;
-    var PROXIES = [
-      'https://corsproxy.io/?url=',
-      'https://api.allorigins.win/raw?url=',
-      'https://api.codetabs.com/v1/proxy?quest=',
-      'https://thingproxy.freeboard.io/fetch/',
-      'https://api.cors.lol/?url='
-    ];
-    var NEWS_CACHE_KEY = 'himekuri-news-cache';
-    var SLIDE_MS         = DEF_SLIDE_MS;
-    var REFRESH_INTERVAL = DEF_REFRESH_MS;
-    var refreshTimer     = null;
+    <!-- エラー -->
+    <div class="state-panel" id="errorPanel" style="display:none">
+        <div class="error-icon"><i data-lucide="triangle-alert"></i></div>
+        <div class="state-msg" id="errorMsg">取得失敗</div>
+        <button class="retry-btn" onclick="fetchNews()">再試行</button>
+    </div>
 
-    // ===== 設定の読み込み =====
-    function loadSettings() {
-      if (!localStorage) return;
-      var url = localStorage.getItem('himekuri-rss-url');
-      if (url) RSS_URL = url;
-      var sm = parseInt(localStorage.getItem('himekuri-slide-ms'), 10);
-      if (!isNaN(sm) && sm > 0) SLIDE_MS = sm;
-      var rm = parseInt(localStorage.getItem('himekuri-refresh-ms'), 10);
-      if (!isNaN(rm) && rm > 0) REFRESH_INTERVAL = rm;
-    }
+    <!-- ニュースリスト -->
+    <div class="news-container" id="newsContainer" style="display:none"></div>
 
-    // ===== テーマ =====
-    function applyTheme(theme) {
-      var dark;
-      if (theme === 'dark')       dark = true;
-      else if (theme === 'light') dark = false;
-      else {
-        var h = new Date().getHours();
-        dark = (h >= 18 || h < 6);
-      }
-      document.body.className = dark ? 'dark' : '';
-    }
+    <!-- 設定オーバーレイ -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="overlayClick(event)">
+        <div class="settings-modal">
+            <div class="modal-header">
+                <span class="modal-title">設定</span>
+                <button class="modal-close" title="閉じる" onclick="closeSettings()"><i data-lucide="x"></i></button>
+            </div>
 
-    function currentTheme() {
-      return localStorage ? (localStorage.getItem('himekuri-theme') || DEF_THEME) : DEF_THEME;
-    }
+            <div class="setting-row">
+                <label class="setting-label" for="inputRssUrl">RSS URL</label>
+                <input class="setting-input" id="inputRssUrl" type="url" placeholder="https://...">
+            </div>
 
-    // ===== 設定モーダル =====
-    var pendingTheme = null;
+            <div class="setting-row">
+                <label class="setting-label" for="inputSlideMs">切替間隔</label>
+                <select class="setting-select" id="inputSlideMs">
+                    <option value="5000">5 秒</option>
+                    <option value="10000">10 秒</option>
+                    <option value="15000">15 秒</option>
+                    <option value="30000" selected>30 秒</option>
+                    <option value="60000">60 秒</option>
+                    <option value="90000">90 秒</option>
+                    <option value="120000">120 秒</option>
+                </select>
+            </div>
 
-    function openSettings() {
-      document.getElementById('inputRssUrl').value = RSS_URL;
-      setSelectVal('inputSlideMs',   String(SLIDE_MS));
-      setSelectVal('inputRefreshMs', String(REFRESH_INTERVAL));
-      pendingTheme = null;
-      updateThemeBtns(currentTheme());
-      document.getElementById('settingsOverlay').className = 'settings-overlay open';
-    }
+            <div class="setting-row">
+                <label class="setting-label" for="inputRefreshMs">更新間隔</label>
+                <select class="setting-select" id="inputRefreshMs">
+                    <option value="300000">5 分</option>
+                    <option value="900000" selected>15 分</option>
+                    <option value="1200000">20 分</option>
+                    <option value="1800000">30 分</option>
+                    <option value="3600000">60 分</option>
+                </select>
+            </div>
 
-    function closeSettings() {
-      document.getElementById('settingsOverlay').className = 'settings-overlay';
-      applyTheme(currentTheme()); // キャンセル時はプレビューを元に戻す
-      pendingTheme = null;
-    }
+            <div class="setting-row">
+                <label class="setting-label">表示モード</label>
+                <div class="theme-buttons">
+                    <button class="theme-btn" id="themeLight" onclick="setThemePreview('light')"><i data-lucide="sun"></i>ライト</button>
+                    <button class="theme-btn" id="themeDark"  onclick="setThemePreview('dark')"><i data-lucide="moon"></i>ダーク</button>
+                    <button class="theme-btn" id="themeAuto"  onclick="setThemePreview('auto')"><i data-lucide="sun-moon"></i>自動</button>
+                </div>
+            </div>
 
-    function overlayClick(e) {
-      if (e.target === document.getElementById('settingsOverlay')) closeSettings();
-    }
+            <div class="modal-divider"></div>
 
-    function setSelectVal(id, val) {
-      var sel = document.getElementById(id);
-      var opts = sel.options;
-      for (var i = 0; i < opts.length; i++) {
-        if (opts[i].value === val) { sel.selectedIndex = i; return; }
-      }
-    }
+            <div class="modal-actions">
+                <button class="save-btn" onclick="saveSettings()">保存</button>
+                <a class="home-btn" href="./index.html"><i data-lucide="house"></i>ホーム</a>
+            </div>
+        </div>
+    </div>
 
-    function setThemePreview(theme) {
-      pendingTheme = theme;
-      updateThemeBtns(theme);
-      applyTheme(theme);
-    }
+    <script src="./js/lucide-icons.js"></script>
+    <script>
+        // ===== デフォルト値 =====
+        var DEF_RSS_URL    = 'https://news.web.nhk/n-data/conf/na/rss/cat0.xml';
+        var DEF_SLIDE_MS   = 30000;
+        var DEF_REFRESH_MS = 15 * 60 * 1000;
+        var DEF_THEME      = 'auto';
 
-    function updateThemeBtns(theme) {
-      var map = { light:'themeLight', dark:'themeDark', auto:'themeAuto' };
-      var all = ['themeLight','themeDark','themeAuto'];
-      for (var i = 0; i < all.length; i++) {
-        var btn = document.getElementById(all[i]);
-        if (!btn) continue;
-        btn.className = btn.className.replace(/\bactive\b/g,'').trim();
-      }
-      var active = map[theme];
-      if (active) {
-        var ab = document.getElementById(active);
-        if (ab) ab.className = ab.className + ' active';
-      }
-    }
+        var RSS_URL          = DEF_RSS_URL;
+        var PROXIES = [
+            'https://corsproxy.io/?url=',
+            'https://api.allorigins.win/raw?url=',
+            'https://api.codetabs.com/v1/proxy?quest=',
+            'https://thingproxy.freeboard.io/fetch/',
+            'https://api.cors.lol/?url='
+        ];
+        var NEWS_CACHE_KEY = 'himekuri-news-cache';
+        var SLIDE_MS         = DEF_SLIDE_MS;
+        var REFRESH_INTERVAL = DEF_REFRESH_MS;
+        var refreshTimer     = null;
 
-    function saveSettings() {
-      var url = document.getElementById('inputRssUrl').value.trim() || DEF_RSS_URL;
-      var sm  = parseInt(document.getElementById('inputSlideMs').value, 10)   || DEF_SLIDE_MS;
-      var rm  = parseInt(document.getElementById('inputRefreshMs').value, 10) || DEF_REFRESH_MS;
-      var theme = pendingTheme || currentTheme();
+        // ===== 設定の読み込み =====
+        // 旧バージョンは選択肢の値と表示ラベルが食い違っていたため、保存値を一度だけ変換する
+        var SETTINGS_VERSION = '2';
+        var OLD_SLIDE_MS   = { '1000':5000, '2000':10000, '3000':15000, '4000':30000, '5000':60000, '10000':90000, '30000':120000 };
+        var OLD_REFRESH_MS = { '60000':300000, '180000':900000, '300000':1200000, '600000':1800000, '1800000':3600000 };
 
-      if (localStorage) {
-        localStorage.setItem('himekuri-rss-url',    url);
-        localStorage.setItem('himekuri-slide-ms',   String(sm));
-        localStorage.setItem('himekuri-refresh-ms', String(rm));
-        localStorage.setItem('himekuri-theme',      theme);
-      }
-
-      var urlChanged = (url !== RSS_URL);
-      RSS_URL = url;
-
-      SLIDE_MS = sm;
-      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-      if (allData.length > 0) slideTimer = setInterval(doUpdate, SLIDE_MS);
-
-      REFRESH_INTERVAL = rm;
-      if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
-      refreshTimer = setInterval(fetchNews, REFRESH_INTERVAL);
-
-      applyTheme(theme);
-      pendingTheme = null;
-      closeSettings();
-
-      if (urlChanged) fetchNews();
-    }
-
-    // ===== ユーティリティ =====
-    function formatDate(str) {
-      if (!str) return '';
-      var d = new Date(str);
-      if (isNaN(d.getTime())) return str;
-      return (d.getMonth()+1) + '/' + d.getDate() + ' ' +
-             ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
-    }
-
-    function strip(html) { return html ? html.replace(/<[^>]*>/g,'').trim() : ''; }
-
-    function escHtml(s) {
-      return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    // ===== RSS 取得 =====
-    function xhrFetch(url) {
-      return new Promise(function(resolve, reject) {
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', url, true);
-        xhr.onload = function() {
-          if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.responseText);
-          else reject(new Error('HTTP ' + xhr.status));
-        };
-        xhr.onerror   = function() { reject(new Error('Network error')); };
-        xhr.ontimeout = function() { reject(new Error('Timeout')); };
-        xhr.timeout = 15000;
-        xhr.send();
-      });
-    }
-
-    function fetchRSS(url) {
-      return xhrFetch(url).then(function(text) {
-        return new DOMParser().parseFromString(text, 'text/xml');
-      });
-    }
-
-    function fetchNews() {
-      var btn = document.getElementById('refreshBtn');
-      if (btn.className.indexOf('spinning') < 0) btn.className += ' spinning';
-      show('loading');
-
-      var chain = fetchRSS(RSS_URL);
-      for (var pi = 0; pi < PROXIES.length; pi++) {
-        (function(p) {
-          chain = chain.catch(function() {
-            return fetchRSS(p + encodeURIComponent(RSS_URL));
-          });
-        })(PROXIES[pi]);
-      }
-      chain.then(function(xml) {
-        if (xml.querySelector('parsererror')) {
-          show('error');
-          document.getElementById('errorMsg').textContent = 'RSSの解析に失敗しました';
-          stopSpinner(btn); return;
+        function migrateSettings() {
+            if (localStorage.getItem('himekuri-settings-version') === SETTINGS_VERSION) return;
+            var sm = localStorage.getItem('himekuri-slide-ms');
+            if (sm !== null && OLD_SLIDE_MS[sm]) localStorage.setItem('himekuri-slide-ms', String(OLD_SLIDE_MS[sm]));
+            var rm = localStorage.getItem('himekuri-refresh-ms');
+            if (rm !== null && OLD_REFRESH_MS[rm]) localStorage.setItem('himekuri-refresh-ms', String(OLD_REFRESH_MS[rm]));
+            localStorage.setItem('himekuri-settings-version', SETTINGS_VERSION);
         }
-        var nl = xml.querySelectorAll('item');
-        if (!nl || nl.length === 0) {
-          show('error');
-          document.getElementById('errorMsg').textContent = '記事が見つかりませんでした';
-          stopSpinner(btn); return;
+
+        function loadSettings() {
+            if (!localStorage) return;
+            migrateSettings();
+            var url = localStorage.getItem('himekuri-rss-url');
+            if (url) RSS_URL = url;
+            var sm = parseInt(localStorage.getItem('himekuri-slide-ms'), 10);
+            if (!isNaN(sm) && sm > 0) SLIDE_MS = sm;
+            var rm = parseInt(localStorage.getItem('himekuri-refresh-ms'), 10);
+            if (!isNaN(rm) && rm > 0) REFRESH_INTERVAL = rm;
         }
-        var items = [];
-        for (var i = 0; i < nl.length; i++) items.push(nl[i]);
-        var data = parseItems(items);
-        renderFromData(data);
-        saveNewsCache(data);
-        var now = new Date();
-        document.getElementById('lastUpdated').textContent =
-          ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2) + ' 更新';
-        stopSpinner(btn);
-      }).catch(function(e) {
-        var cache = loadNewsCache();
-        if (cache) {
-          renderFromData(cache.data);
-          document.getElementById('lastUpdated').textContent =
-            formatDate(cache.ts) + ' 更新（キャッシュ・オフライン）';
-        } else {
-          show('error');
-          document.getElementById('errorMsg').textContent = 'ニュースを取得できませんでした: ' + e.message;
+
+        // ===== テーマ =====
+        function applyTheme(theme) {
+            var dark;
+            if (theme === 'dark')       dark = true;
+            else if (theme === 'light') dark = false;
+            else {
+                var h = new Date().getHours();
+                dark = (h >= 18 || h < 6);
+            }
+            document.body.className = dark ? 'dark' : '';
         }
-        stopSpinner(btn);
-      });
-    }
 
-    // ===== ニュースキャッシュ（オフライン用） =====
-    function saveNewsCache(data) {
-      if (!localStorage) return;
-      try {
-        localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ data: data, ts: Date.now() }));
-      } catch (e) { /* ストレージ容量超過などは無視 */ }
-    }
-
-    function loadNewsCache() {
-      if (!localStorage) return null;
-      var raw = localStorage.getItem(NEWS_CACHE_KEY);
-      if (!raw) return null;
-      try {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.data && parsed.data.length > 0) return parsed;
-      } catch (e) { /* 破損データは無視 */ }
-      return null;
-    }
-
-    function stopSpinner(btn) {
-      btn.className = btn.className.replace(/\bspinning\b/g,'').trim();
-    }
-
-    // ===== 発車標（点滅更新） =====
-    var allData    = [];
-    var topIndex   = 0;
-    var VISIBLE    = 4;
-    var slideTimer = null;
-    var BLINK_MS   = 600;
-    var MID_MS     = Math.round(BLINK_MS * 0.45);
-
-    function parseItems(items) {
-      var data = [];
-      for (var i = 0; i < items.length; i++) {
-        var item = items[i];
-        var tEl = item.querySelector('title');
-        var title = strip(tEl ? tEl.textContent : '');
-        var lEl = item.querySelector('link');
-        var link = '';
-        if (lEl) {
-          link = (lEl.textContent || '').trim();
-          if (!link && lEl.nextSibling) link = (lEl.nextSibling.textContent || '').trim();
+        function currentTheme() {
+            return localStorage ? (localStorage.getItem('himekuri-theme') || DEF_THEME) : DEF_THEME;
         }
-        if (!link) link = '#';
-        var dEl = item.querySelector('description');
-        var desc = strip(dEl ? dEl.textContent : '');
-        var dtEl = item.querySelector('pubDate') || item.querySelector('date');
-        var date = dtEl ? dtEl.textContent : '';
-        var n = i + 1;
-        data.push({ title:title, link:link, desc:desc, date:date, numStr: n<10?'0'+n:''+n });
-      }
-      return data;
-    }
 
-    function renderFromData(data) {
-      allData  = data;
-      topIndex = 0;
-      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-      buildVisible();
-      show('news');
-      slideTimer = setInterval(doUpdate, SLIDE_MS);
-    }
+        // ===== 設定モーダル =====
+        var pendingTheme = null;
 
-    function buildVisible() {
-      var c = document.getElementById('newsContainer');
-      c.innerHTML = '';
-      for (var i = 0; i < VISIBLE; i++) {
-        c.appendChild(buildCard(allData[(topIndex+i) % allData.length], i));
-      }
-    }
-
-    function doUpdate() {
-      var c = document.getElementById('newsContainer');
-      var cards = c.querySelectorAll('.news-card');
-      var i;
-      var av = 'cardBlink ' + (BLINK_MS/1000) + 's ease-in-out';
-      for (i = 0; i < cards.length; i++) {
-        cards[i].style.WebkitAnimation = av;
-        cards[i].style.animation       = av;
-      }
-      setTimeout(function() {
-        topIndex = (topIndex + 1) % allData.length;
-        var cards2 = c.querySelectorAll('.news-card');
-        for (var j = 0; j < cards2.length; j++) {
-          var d = allData[(topIndex+j) % allData.length];
-          cards2[j].href = d.link;
-          var ie = cards2[j].querySelector('.card-index');
-          if (ie) ie.textContent = d.numStr;
-          var be = cards2[j].querySelector('.card-body');
-          if (be) be.innerHTML = cardBodyHTML(d);
+        function openSettings() {
+            document.getElementById('inputRssUrl').value = RSS_URL;
+            setSelectVal('inputSlideMs',   String(SLIDE_MS));
+            setSelectVal('inputRefreshMs', String(REFRESH_INTERVAL));
+            pendingTheme = null;
+            updateThemeBtns(currentTheme());
+            document.getElementById('settingsOverlay').className = 'settings-overlay open';
         }
-      }, MID_MS);
-      setTimeout(function() {
-        var cards3 = c.querySelectorAll('.news-card');
-        for (var k = 0; k < cards3.length; k++) {
-          cards3[k].style.WebkitAnimation = '';
-          cards3[k].style.animation       = '';
+
+        function closeSettings() {
+            document.getElementById('settingsOverlay').className = 'settings-overlay';
+            applyTheme(currentTheme()); // キャンセル時はプレビューを元に戻す
+            pendingTheme = null;
         }
-      }, BLINK_MS + 80);
-    }
 
-    function buildCard(data, displayPos) {
-      var card = document.createElement('a');
-      card.className = 'news-card' + (displayPos === 0 ? ' news-card--top' : '');
-      card.href      = data.link;
-      card.target    = '_blank';
-      card.rel       = 'noopener noreferrer';
-      card.innerHTML = '<div class="card-index">' + data.numStr + '</div>' +
-                      '<div class="card-body">' + cardBodyHTML(data) + '</div>';
-      return card;
-    }
+        function overlayClick(e) {
+            if (e.target === document.getElementById('settingsOverlay')) closeSettings();
+        }
 
-    function cardBodyHTML(data) {
-      var dh = data.desc ? '<div class="card-desc">' + escHtml(data.desc) + '</div>' : '';
-      var md = data.date ? '<span>' + escHtml(formatDate(data.date)) + '</span><div class="card-dot"></div>' : '';
-      return '<div class="card-title">' + escHtml(data.title) + '</div>' + dh +
-              '<div class="card-meta">' + md + '<span>NHK NEWS WEB</span></div>';
-    }
+        function setSelectVal(id, val) {
+            var sel = document.getElementById(id);
+            var opts = sel.options;
+            for (var i = 0; i < opts.length; i++) {
+                if (opts[i].value === val) { sel.selectedIndex = i; return; }
+            }
+        }
 
-    function show(mode) {
-      document.getElementById('loadingPanel').style.display  = mode==='loading' ? 'flex'  : 'none';
-      document.getElementById('errorPanel').style.display    = mode==='error'   ? 'flex'  : 'none';
-      document.getElementById('newsContainer').style.display = mode==='news'    ? 'block' : 'none';
-    }
+        function setThemePreview(theme) {
+            pendingTheme = theme;
+            updateThemeBtns(theme);
+            applyTheme(theme);
+        }
 
-    // ===== 初期化 =====
-    loadSettings();
-    applyTheme(currentTheme());
-    fetchNews();
-    refreshTimer = setInterval(fetchNews, REFRESH_INTERVAL);
-  </script>
+        function updateThemeBtns(theme) {
+            var map = { light:'themeLight', dark:'themeDark', auto:'themeAuto' };
+            var all = ['themeLight','themeDark','themeAuto'];
+            for (var i = 0; i < all.length; i++) {
+                var btn = document.getElementById(all[i]);
+                if (!btn) continue;
+                btn.className = btn.className.replace(/\bactive\b/g,'').trim();
+            }
+            var active = map[theme];
+            if (active) {
+                var ab = document.getElementById(active);
+                if (ab) ab.className = ab.className + ' active';
+            }
+        }
+
+        function saveSettings() {
+            var url = document.getElementById('inputRssUrl').value.trim() || DEF_RSS_URL;
+            var sm  = parseInt(document.getElementById('inputSlideMs').value, 10)   || DEF_SLIDE_MS;
+            var rm  = parseInt(document.getElementById('inputRefreshMs').value, 10) || DEF_REFRESH_MS;
+            var theme = pendingTheme || currentTheme();
+
+            if (localStorage) {
+                localStorage.setItem('himekuri-rss-url',    url);
+                localStorage.setItem('himekuri-slide-ms',   String(sm));
+                localStorage.setItem('himekuri-refresh-ms', String(rm));
+                localStorage.setItem('himekuri-theme',      theme);
+            }
+
+            var urlChanged = (url !== RSS_URL);
+            RSS_URL = url;
+
+            SLIDE_MS = sm;
+            if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+            if (allData.length > 0) slideTimer = setInterval(doUpdate, SLIDE_MS);
+
+            REFRESH_INTERVAL = rm;
+            if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+            refreshTimer = setInterval(fetchNews, REFRESH_INTERVAL);
+
+            applyTheme(theme);
+            pendingTheme = null;
+            closeSettings();
+
+            if (urlChanged) fetchNews();
+        }
+
+        // ===== ユーティリティ =====
+        function formatDate(str) {
+            if (!str) return '';
+            var d = new Date(str);
+            if (isNaN(d.getTime())) return str;
+            return (d.getMonth()+1) + '/' + d.getDate() + ' ' +
+                ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+        }
+
+        function strip(html) { return html ? html.replace(/<[^>]*>/g,'').trim() : ''; }
+
+        function escHtml(s) {
+            return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        // ===== RSS 取得 =====
+        function xhrFetch(url) {
+            return new Promise(function(resolve, reject) {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', url, true);
+                xhr.onload = function() {
+                    if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.responseText);
+                    else reject(new Error('HTTP ' + xhr.status));
+                };
+                xhr.onerror   = function() { reject(new Error('Network error')); };
+                xhr.ontimeout = function() { reject(new Error('Timeout')); };
+                xhr.timeout = 15000;
+                xhr.send();
+            });
+        }
+
+        function fetchRSS(url) {
+            return xhrFetch(url).then(function(text) {
+                return new DOMParser().parseFromString(text, 'text/xml');
+            });
+        }
+
+        function fetchNews() {
+            var btn = document.getElementById('refreshBtn');
+            if (btn.className.indexOf('spinning') < 0) btn.className += ' spinning';
+            show('loading');
+
+            var chain = fetchRSS(RSS_URL);
+            for (var pi = 0; pi < PROXIES.length; pi++) {
+                (function(p) {
+                    chain = chain.catch(function() {
+                        return fetchRSS(p + encodeURIComponent(RSS_URL));
+                    });
+                })(PROXIES[pi]);
+            }
+            chain.then(function(xml) {
+                if (xml.querySelector('parsererror')) {
+                    show('error');
+                    document.getElementById('errorMsg').textContent = 'RSS解析エラー';
+                    stopSpinner(btn); return;
+                }
+                var nl = xml.querySelectorAll('item');
+                if (!nl || nl.length === 0) {
+                    show('error');
+                    document.getElementById('errorMsg').textContent = '記事なし';
+                    stopSpinner(btn); return;
+                }
+                var items = [];
+                for (var i = 0; i < nl.length; i++) items.push(nl[i]);
+                var data = parseItems(items);
+                renderFromData(data);
+                saveNewsCache(data);
+                var now = new Date();
+                document.getElementById('lastUpdated').textContent =
+                    ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2) + ' 更新';
+                stopSpinner(btn);
+            }).catch(function(e) {
+                var cache = loadNewsCache();
+                if (cache) {
+                    renderFromData(cache.data);
+                    document.getElementById('lastUpdated').textContent =
+                        formatDate(cache.ts) + ' 更新（オフライン）';
+                } else {
+                    show('error');
+                    document.getElementById('errorMsg').textContent = '取得失敗: ' + e.message;
+                }
+                stopSpinner(btn);
+            });
+        }
+
+        // ===== ニュースキャッシュ（オフライン用） =====
+        function saveNewsCache(data) {
+            if (!localStorage) return;
+            try {
+                localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ data: data, ts: Date.now() }));
+            } catch (e) { /* ストレージ容量超過などは無視 */ }
+        }
+
+        function loadNewsCache() {
+            if (!localStorage) return null;
+            var raw = localStorage.getItem(NEWS_CACHE_KEY);
+            if (!raw) return null;
+            try {
+                var parsed = JSON.parse(raw);
+                if (parsed && parsed.data && parsed.data.length > 0) return parsed;
+            } catch (e) { /* 破損データは無視 */ }
+            return null;
+        }
+
+        function stopSpinner(btn) {
+            btn.className = btn.className.replace(/\bspinning\b/g,'').trim();
+        }
+
+        // ===== 発車標（点滅更新） =====
+        var allData    = [];
+        var topIndex   = 0;
+        var VISIBLE    = 4;
+        var slideTimer = null;
+        var BLINK_MS   = 600;
+        var MID_MS     = Math.round(BLINK_MS * 0.45);
+
+        function parseItems(items) {
+            var data = [];
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                var tEl = item.querySelector('title');
+                var title = strip(tEl ? tEl.textContent : '');
+                var lEl = item.querySelector('link');
+                var link = '';
+                if (lEl) {
+                    link = (lEl.textContent || '').trim();
+                    if (!link && lEl.nextSibling) link = (lEl.nextSibling.textContent || '').trim();
+                }
+                if (!link) link = '#';
+                var dEl = item.querySelector('description');
+                var desc = strip(dEl ? dEl.textContent : '');
+                var dtEl = item.querySelector('pubDate') || item.querySelector('date');
+                var date = dtEl ? dtEl.textContent : '';
+                var n = i + 1;
+                data.push({ title:title, link:link, desc:desc, date:date, numStr: n<10?'0'+n:''+n });
+            }
+            return data;
+        }
+
+        function renderFromData(data) {
+            allData  = data;
+            topIndex = 0;
+            if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+            buildVisible();
+            show('news');
+            slideTimer = setInterval(doUpdate, SLIDE_MS);
+        }
+
+        function buildVisible() {
+            var c = document.getElementById('newsContainer');
+            c.innerHTML = '';
+            for (var i = 0; i < VISIBLE; i++) {
+                c.appendChild(buildCard(allData[(topIndex+i) % allData.length], i));
+            }
+        }
+
+        function doUpdate() {
+            var c = document.getElementById('newsContainer');
+            var cards = c.querySelectorAll('.news-card');
+            var i;
+            var av = 'cardBlink ' + (BLINK_MS/1000) + 's ease-in-out';
+            for (i = 0; i < cards.length; i++) {
+                cards[i].style.WebkitAnimation = av;
+                cards[i].style.animation       = av;
+            }
+            setTimeout(function() {
+                topIndex = (topIndex + 1) % allData.length;
+                var cards2 = c.querySelectorAll('.news-card');
+                for (var j = 0; j < cards2.length; j++) {
+                    var d = allData[(topIndex+j) % allData.length];
+                    cards2[j].href = d.link;
+                    var ie = cards2[j].querySelector('.card-index');
+                    if (ie) ie.textContent = d.numStr;
+                    var be = cards2[j].querySelector('.card-body');
+                    if (be) be.innerHTML = cardBodyHTML(d);
+                }
+            }, MID_MS);
+            setTimeout(function() {
+                var cards3 = c.querySelectorAll('.news-card');
+                for (var k = 0; k < cards3.length; k++) {
+                    cards3[k].style.WebkitAnimation = '';
+                    cards3[k].style.animation       = '';
+                }
+            }, BLINK_MS + 80);
+        }
+
+        function buildCard(data, displayPos) {
+            var card = document.createElement('a');
+            card.className = 'news-card' + (displayPos === 0 ? ' news-card--top' : '');
+            card.href      = data.link;
+            card.target    = '_blank';
+            card.rel       = 'noopener noreferrer';
+            card.innerHTML = '<div class="card-index">' + data.numStr + '</div>' +
+                '<div class="card-body">' + cardBodyHTML(data) + '</div>';
+            return card;
+        }
+
+        function cardBodyHTML(data) {
+            var dh = data.desc ? '<div class="card-desc">' + escHtml(data.desc) + '</div>' : '';
+            var md = data.date ? '<span>' + escHtml(formatDate(data.date)) + '</span><div class="card-dot"></div>' : '';
+            return '<div class="card-title">' + escHtml(data.title) + '</div>' + dh +
+                '<div class="card-meta">' + md + '<span>NHK NEWS WEB</span></div>';
+        }
+
+        function show(mode) {
+            document.getElementById('loadingPanel').style.display  = mode==='loading' ? 'flex'  : 'none';
+            document.getElementById('errorPanel').style.display    = mode==='error'   ? 'flex'  : 'none';
+            document.getElementById('newsContainer').style.display = mode==='news'    ? 'block' : 'none';
+        }
+
+        // ===== 初期化 =====
+        renderLucideIcons();
+        loadSettings();
+        applyTheme(currentTheme());
+        fetchNews();
+        refreshTimer = setInterval(fetchNews, REFRESH_INTERVAL);
+    </script>
 </body>
 </html>
